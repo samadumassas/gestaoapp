@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Samadu Pedidos V17</title>
+    <style>
+        /* MANTIVE TODO O SEU LAYOUT ORIGINAL */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #f0f2f5; padding-bottom: 200px; }
+        .header { background-color: #004080; color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); text-transform: uppercase; }
+        .faixa-semana { background-color: #fff3cd; color: #856404; text-align: center; padding: 10px; font-size: 14px; font-weight: bold; border-bottom: 1px solid #ffeeba; }
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        .box-input { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .box-input label { font-weight: bold; color: #444; display: block; margin-bottom: 8px; font-size: 14px; }
+        .input-campo { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #ddd; border-radius: 8px; outline: none; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .card { background: white; padding: 15px 5px; border-radius: 12px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; border-top: 6px solid #ddd; }
+        .amarelo { border-top-color: #f1c40f; }
+        .verde { border-top-color: #27ae60; }
+        .titulo-prod { font-weight: bold; font-size: 12px; color: #444; margin-bottom: 12px; text-transform: uppercase; height: 35px; display: flex; align-items: center; justify-content: center; line-height: 1.2; }
+        .controles { display: flex; align-items: center; justify-content: space-between; background: #f8f9fa; border-radius: 8px; padding: 5px; }
+        .btn-acao { width: 38px; height: 38px; border: none; border-radius: 8px; font-size: 24px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .btn-menos { background-color: #ffebeb; color: #c0392b; }
+        .btn-mais { background-color: #e3f9e5; color: #27ae60; }
+        .display-numero { font-size: 20px; font-weight: bold; color: #333; width: 50px; text-align: center; }
+        .btn-lancar { width: 100%; padding: 18px; background-color: #0056b3; color: white; font-size: 18px; font-weight: bold; border: none; border-radius: 10px; box-shadow: 0 4px 0 #003870; cursor: pointer; }
+        .item-pedido { background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 5px solid #333; position: relative; }
+        .btn-fechar { position: absolute; top: 10px; right: 10px; background: #e74c3c; color: white; border: none; width: 25px; height: 25px; border-radius: 50%; font-weight: bold; }
+        .rodape { position: fixed; bottom: 0; left: 0; width: 100%; background: #222; color: white; padding: 10px; z-index: 100; }
+        .rodape-botoes { display: flex; gap: 8px; margin-top: 5px; }
+        .btn-footer { flex: 1; padding: 12px; border-radius: 6px; text-align: center; font-weight: bold; font-size: 12px; border: none; cursor: pointer; color: white; }
+        .btn-zap { background: #25D366; }
+        .btn-sheets { background: #107c41; }
+        .btn-arquivar { background: #d35400; margin-top: 8px; width: 100%; }
+        #statusClientes { font-size: 11px; color: #004080; text-align: right; margin-top: 5px; font-style: italic;}
+    </style>
+</head>
+<body>
+
+    <div class="header">SAMADU PEDIDOS</div>
+    <div id="infoSemana" class="faixa-semana">Carregando semana...</div>
+
+    <div class="container">
+        <div class="box-input">
+            <label>CLIENTE</label>
